@@ -1,0 +1,5 @@
+windows-tool/__pycache__/
+windows-tool/.venv/
+windows-tool/config.json
+windows-tool/_tmp_recording.wav
+*.pyc
