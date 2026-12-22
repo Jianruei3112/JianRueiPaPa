@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E07A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LINE 語音輸入">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="用臺灣繁體中文把語音轉成文字，方便貼到 LINE。">
+  <title>LINE 語音輸入</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <img class="brand-icon" src="./icon-192.png" alt="LINE 語音輸入圖示" width="48" height="48">
+      <div class="brand-text">
+        <h1>LINE 語音輸入</h1>
+        <p>臺灣繁體中文語音轉文字，複製後就能貼到 LINE</p>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="主要分頁">
+      <button class="tab is-active" type="button" data-tab="home">語音</button>
+      <button class="tab" type="button" data-tab="iphone">iPhone</button>
+      <button class="tab" type="button" data-tab="windows">Windows</button>
+      <button class="tab" type="button" data-tab="settings">設定</button>
+    </nav>
+
+    <section id="panel-home" class="panel is-active">
+      <div class="card hero">
+        <div id="statusPill" class="status-pill">準備錄音</div>
+        <div id="timer" class="timer">00:00</div>
+        <div id="meter" class="meter" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button id="micBtn" class="mic-btn" type="button" aria-label="開始錄音">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"></rect>
+            <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 17v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M8.5 20.2h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="mic-label" id="micLabel">點一下開始</span>
+        </button>
+        <p class="hint">再點一次結束錄音。辨識完成後可直接複製，再到 LINE 貼上。</p>
+        <div id="engineChip" class="engine-chip">目前引擎：Groq Whisper（建議）</div>
+        <div id="errorBox" class="error-box" role="alert"></div>
+      </div>
+
+      <div class="card stack">
+        <label class="field-label" for="transcript">辨識結果（可再修改）</label>
+        <textarea id="transcript" placeholder="錄音完成後，文字會出現在這裡。"></textarea>
+        <div class="toggle">
+          <span>辨識完成後自動複製</span>
+          <input id="autoCopyToggle" type="checkbox" checked>
+        </div>
+        <div class="row">
+          <button id="copyBtn" class="btn btn-primary" type="button">複製文字</button>
+          <a id="openLineBtn" class="btn btn-line" href="https://line.me/R/" target="_blank" rel="noopener">開啟 LINE</a>
+          <button id="clearBtn" class="btn btn-ghost" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label">最近紀錄</label>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="panel-iphone" class="panel">
+      <div class="card guide stack">
+        <h2>iPhone 使用教學</h2>
+        <p>請一定要用 iPhone 內建的 <strong>Safari</strong> 開啟本頁。LINE 裡面的內建瀏覽器常常無法穩定使用麥克風，也無法加入主畫面。</p>
+        <div class="warn">如果您是從 LINE 聊天室點進這個網址，請先改用 Safari 開啟，再繼續下面步驟。</div>
+        <h3>步驟一：用 Safari 開啟</h3>
+        <ol>
+          <li>打開 iPhone 的 Safari。</li>
+          <li>在網址列輸入或貼上：<br><strong>https://jianruei3112.github.io/JianRueiPaPa/</strong></li>
+          <li>若您正在 LINE 裡看這個頁面：點一下右上角或分享相關按鈕，選擇「在 Safari 打開」或「以 Safari 開啟」。</li>
+        </ol>
+        <h3>步驟二：加入主畫面</h3>
+        <ol>
+          <li>在 Safari 下方工具列，點一下「分享」圖示（方框加上向上箭頭）。</li>
+          <li>把選單向上滑，找到並點一下「加入主畫面」。</li>
+          <li>名稱可維持「LINE 語音輸入」，再點右上角「新增」。</li>
+          <li>回到主畫面，之後直接點這個圖示就能像 App 一樣開啟。</li>
+        </ol>
+        <h3>步驟三：允許麥克風</h3>
+        <ol>
+          <li>從主畫面打開「LINE 語音輸入」。</li>
+          <li>點一下中間的大麥克風按鈕。</li>
+          <li>畫面跳出權限詢問時，請點「允許」。</li>
+          <li>若先前不小心點了不允許：打開 iPhone「設定」→ 向下找到 Safari 或本 App → 麥克風 → 改成允許。也可到「設定」→「隱私權與安全性」→「麥克風」，確認 Safari 已開啟。</li>
+        </ol>
+        <h3>步驟四：傳到 LINE</h3>
+        <ol>
+          <li>說完話後再點一次麥克風，結束錄音。</li>
+          <li>確認文字正確後，點「複製文字」（預設也會自動複製）。</li>
+          <li>點「開啟 LINE」，進入聊天室後長按輸入框，選擇「貼上」。</li>
+        </ol>
+        <div class="note">第一次使用建議先到「設定」申請免費 Groq 金鑰，辨識會比瀏覽器試用模式更準、更快。還沒金鑰時，也可先選「瀏覽器即時辨識」試用。</div>
+      </div>
+    </section>
+
+    <section id="panel-windows" class="panel">
+      <div class="card guide stack">
+        <h2>Windows 電腦版</h2>
+        <p>電腦版是快捷鍵工具：在 LINE 電腦版或其他視窗裡，按下 <strong>F8</strong> 就能錄音，辨識完成後會自動複製並貼上。</p>
+        <a class="btn btn-primary" href="./line-voice-windows.zip" download>下載 line-voice-windows.zip</a>
+        <h3>安裝步驟</h3>
+        <ol>
+          <li>點上面的按鈕，下載 <strong>line-voice-windows.zip</strong>。</li>
+          <li>在下載的 zip 上按右鍵，選擇「全部解壓縮」，放到例如「文件」或桌面。</li>
+          <li>若尚未安裝 Python：開啟 <strong>https://www.python.org/downloads/windows/</strong> ，下載 Python 3.10 或更新版本。安裝時請務必勾選 <strong>Add python.exe to PATH</strong>。</li>
+          <li>打開解壓後的資料夾，對 <strong>install.bat</strong> 點兩下。第一次會建立環境並安裝所需套件，請等到畫面顯示安裝完成。</li>
+          <li>用記事本打開同一個資料夾裡的 <strong>config.json</strong>。</li>
+          <li>把 Groq 金鑰貼到 <code>groq_api_key</code> 的引號中間。若要用完全免金鑰的本機模式，把 <code>engine</code> 改成 <code>local</code>。</li>
+          <li>存檔後，對 <strong>start.bat</strong> 點兩下啟動工具。黑色視窗請保持開啟。</li>
+          <li>打開 LINE 電腦版，點進聊天輸入框，按一下 <strong>F8</strong> 開始錄音，再按一次 F8 結束。文字會自動貼上。</li>
+        </ol>
+        <h3>快捷鍵模式</h3>
+        <ul>
+          <li><strong>toggle（預設）</strong>：按一下 F8 開始，再按一下結束。</li>
+          <li><strong>hold</strong>：按住 F8 錄音，放開就結束。可在 config.json 把 <code>mode</code> 改成 <code>hold</code>。</li>
+        </ul>
+        <h3>三種辨識引擎</h3>
+        <ul>
+          <li><strong>groq</strong>：建議使用，速度快，免費額度大。需要 Groq API 金鑰。</li>
+          <li><strong>openai</strong>：需要 OpenAI API 金鑰。</li>
+          <li><strong>local</strong>：使用本機 faster-whisper，完全免金鑰。第一次會下載模型，之後可離線辨識。</li>
+        </ul>
+        <div class="note">詳細說明也寫在壓縮檔裡的 README.md。金鑰只存在您自己電腦的 config.json，不會上傳到本網站。</div>
+      </div>
+    </section>
+
+    <section id="panel-settings" class="panel">
+      <div class="card stack">
+        <h2 style="margin:0">設定</h2>
+        <div class="note">API 金鑰只會存在您這台裝置的瀏覽器 localStorage，並由瀏覽器直接送到您選擇的服務商。本網站沒有後端，也不會收集或轉存金鑰。</div>
+
+        <label class="field-label" for="engineSelect">語音辨識引擎</label>
+        <select id="engineSelect">
+          <option value="groq">Groq Whisper（預設推薦，免費額度大、速度最快）</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="webspeech">瀏覽器即時辨識（免金鑰試用）</option>
+        </select>
+
+        <label class="field-label" for="groqKey">Groq API 金鑰</label>
+        <input id="groqKey" type="password" autocomplete="off" placeholder="貼上 gsk_ 開頭的金鑰">
+
+        <label class="field-label" for="groqModel">Groq 模型</label>
+        <select id="groqModel">
+          <option value="whisper-large-v3-turbo">whisper-large-v3-turbo（建議，較快）</option>
+          <option value="whisper-large-v3">whisper-large-v3（較穩）</option>
+        </select>
+
+        <label class="field-label" for="openaiKey">OpenAI API 金鑰</label>
+        <input id="openaiKey" type="password" autocomplete="off" placeholder="貼上 sk- 開頭的金鑰">
+
+        <label class="field-label" for="openaiModel">OpenAI 模型</label>
+        <select id="openaiModel">
+          <option value="gpt-4o-mini-transcribe">gpt-4o-mini-transcribe（建議）</option>
+          <option value="whisper-1">whisper-1</option>
+        </select>
+
+        <label class="field-label" for="geminiKey">Google Gemini API 金鑰</label>
+        <input id="geminiKey" type="password" autocomplete="off" placeholder="貼上 Gemini 金鑰">
+
+        <div class="toggle">
+          <span>口語順稿（去贅字＋補標點）</span>
+          <input id="polishToggle" type="checkbox">
+        </div>
+        <p class="hint" style="margin:0">開啟後，會再用 Groq、OpenAI 或 Gemini 把「嗯、啊、那個」等贅字去掉，並補上自然標點，不改變原意與語氣。瀏覽器即時辨識模式無法使用這項功能。</p>
+
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">儲存設定</button>
+      </div>
+
+      <div class="card guide stack">
+        <h2>一分鐘申請免費 Groq 金鑰</h2>
+        <ol>
+          <li>用 Safari 或電腦瀏覽器開啟：<br><strong>https://console.groq.com/keys</strong></li>
+          <li>若還沒帳號，點 Sign Up / 註冊。可用 Google 帳號快速登入。</li>
+          <li>登入後若出現服務條款，閱讀後同意即可。</li>
+          <li>進入 API Keys 頁面後，點一下 <strong>Create API Key</strong>。</li>
+          <li>Display Name 可填「LINE語音」，然後確認建立。</li>
+          <li>畫面會顯示一串以 <strong>gsk_</strong> 開頭的金鑰。請立刻複製。這串金鑰通常只完整顯示一次。</li>
+          <li>回到本頁「設定」，把金鑰貼到「Groq API 金鑰」欄位。</li>
+          <li>確認引擎選的是「Groq Whisper」，再點「儲存設定」。</li>
+          <li>回到「語音」分頁，點麥克風開始說話。完成後就能複製到 LINE。</li>
+        </ol>
+        <div class="warn">請勿把金鑰傳給別人，也不要貼到公開聊天室。若金鑰外流，請回到 Groq 後台刪除舊金鑰並重新建立。</div>
+      </div>
+    </section>
+
+    <p class="footer-note">純前端靜態網頁 · 金鑰只留在您的裝置 · 輸出一律轉成臺灣繁體中文</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/opencc-js-full.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

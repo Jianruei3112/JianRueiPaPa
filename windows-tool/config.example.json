@@ -1,0 +1,15 @@
+{
+  "hotkey": "f8",
+  "mode": "toggle",
+  "engine": "groq",
+  "groq_api_key": "",
+  "groq_model": "whisper-large-v3-turbo",
+  "openai_api_key": "",
+  "openai_model": "gpt-4o-mini-transcribe",
+  "faster_whisper_model": "small",
+  "language": "zh",
+  "auto_paste": true,
+  "polish": false,
+  "sample_rate": 16000,
+  "max_record_seconds": 90
+}
